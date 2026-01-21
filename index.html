@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Theme Toggle Button -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+            <span class="sun-icon">☀️</span>
+            <span class="moon-icon">🌙</span>
+        </button>
+
+        <!-- Main Card -->
+        <div class="card">
+            <header class="app-header">
+                <h1>My Tasks</h1>
+                <p class="subtitle">Organize your day efficiently</p>
+            </header>
+
+            <!-- Add Task Form -->
+            <form class="add-task-form" id="addTaskForm">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="What needs to be done?"
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="btn-add">
+                    <span>Add Task</span>
+                    <span class="plus-icon">+</span>
+                </button>
+            </form>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">
+                    All <span class="count" id="countAll">0</span>
+                </button>
+                <button class="filter-btn" data-filter="pending">
+                    Pending <span class="count" id="countPending">0</span>
+                </button>
+                <button class="filter-btn" data-filter="done">
+                    Done <span class="count" id="countDone">0</span>
+                </button>
+            </div>
+
+            <!-- Tasks List -->
+            <ul class="tasks-list" id="tasksList">
+                <!-- Tasks will be dynamically inserted here -->
+            </ul>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+                <p>No tasks yet. Add one to get started!</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Drag and drop to reorder • Double-click to edit</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
